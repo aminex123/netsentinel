@@ -1,0 +1,113 @@
+# NetSentinel example configuration
+# NOTE: Example values are lab-specific, not universal defaults.
+# Do NOT silently trust example gateway MACs in production.
+
+sensor:
+  id: sensor-local
+  name: Local LAN Sensor
+
+capture:
+  interface: eth0
+  snaplen: 512
+  queue_size: 8192
+  promiscuous: false
+  bpf_filter: "" # Leave empty to use the built-in passive filter
+
+network:
+  expected_cidrs:
+    - 192.0.2.0/24
+  trusted_gateways: []
+  # Example (replace with your verified gateway IP and MAC):
+  # - ip: 192.0.2.1
+  #   mac: 02:00:5e:00:00:01
+  trusted_dhcp_servers: []
+  # Example:
+  # - 192.0.2.1
+  ha_pairs: []
+  # Example for VRRP/HSRP/HA shared IPs:
+  # - ip: 192.0.2.254
+  #   macs:
+  #     - 00:00:5e:00:01:01
+  #     - 02:00:5e:00:01:02
+  authorized_scanners: []
+
+privacy:
+  collect_dns_names: false
+  collect_hostnames: false
+  redact_dns_in_export: true
+
+storage:
+  path: ./data/netsentinel.db
+  offline_path: ./data/netsentinel-offline.db
+  event_retention_days: 7
+  device_retention_days: 30
+  max_db_size_mb: 512
+
+server:
+  bind: 127.0.0.1:8080
+  require_auth: true
+  allowed_origins: []
+  token_file: ./data/api.token
+
+rules:
+  arp_binding_change:
+    enabled: true
+    window_seconds: 600
+    severity: medium
+  gateway_mac_change:
+    enabled: true
+    severity: high
+  ip_conflict:
+    enabled: true
+    threshold: 2
+    window_seconds: 60
+    severity: medium
+  arp_rate:
+    enabled: true
+    threshold: 100
+    window_seconds: 10
+    severity: medium
+  arp_retry:
+    enabled: true
+    threshold: 5
+    window_seconds: 30
+    severity: low
+  unexpected_subnet:
+    enabled: true
+    severity: low
+  arp_mac_mismatch:
+    enabled: true
+    severity: medium
+  dhcp_untrusted_server:
+    enabled: true
+    severity: high
+  dhcp_multiple_servers:
+    enabled: true
+    window_seconds: 30
+    severity: medium
+  new_device:
+    enabled: true
+    severity: info
+  local_mac:
+    enabled: true
+    severity: info
+  port_pattern:
+    enabled: false
+    threshold: 20
+    window_seconds: 60
+    severity: medium
+  dns_conflict:
+    enabled: false
+    window_seconds: 60
+    severity: low
+
+correlation:
+  window_seconds: 120
+  max_evidence_samples: 20
+
+suppressions: []
+# Example:
+# - rule_id: ARP_RATE
+#   subject: 192.0.2.50
+#   reason: Authorized asset scanner
+#   expires_at: 2027-01-31T00:00:00Z

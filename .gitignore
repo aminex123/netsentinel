@@ -1,0 +1,44 @@
+# Build artifacts
+/bin/
+/dist/
+/netsentinel
+/web/dist/
+/web/node_modules/
+
+# Local runtime state & databases
+/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Secrets, tokens, environment
+.env
+.env.*
+*.token
+*.key
+*.pem
+
+# Real packet captures (allow synthetic test fixtures explicitly)
+*.pcap
+*.pcapng
+*.cap
+!testdata/pcap/*.pcap
+!testdata/pcap/*.pcapng
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local master spec prompt
+NetSentinel-Engineering-Spec.md
+
+# Coverage & temp files
+coverage.out
+coverage.html
+*.tmp
